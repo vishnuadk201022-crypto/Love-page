@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute Question</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffe6f0, #ffd6ec);
+    font-family: "Comic Sans MS", cursive;
+    text-align: center;
+    padding-top: 100px;
+    overflow: hidden;
+}
+
+h1 {
+    color: #ff4da6;
+    font-size: 42px;
+    margin-bottom: 50px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yes {
+    background: #ff66b2;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 102, 178, 0.5);
+}
+
+#no {
+    background: #cccccc;
+    color: black;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+/* popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 182, 193, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    font-size: 28px;
+    color: #ff4da6;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 2s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+}
+
+/* confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.8;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(720deg); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>ချစ်လားလို့?</h1>
+
+<button id="yes" class="btn">Yes 💖</button>
+<button id="no" class="btn">No 😢</button>
+
+<!-- popup -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        အရမ်းချစ်ပါတယ် ဒီကလဲ 💖
+    </div>
+</div>
+
+<!-- sounds -->
+<audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="winSound" src="https://www.soundjay.com/human/sounds/applause-8.mp3"></audio>
+
+<script>
+let yesSize = 18;
+let noSize = 18;
+
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const popSound = document.getElementById("popSound");
+const winSound = document.getElementById("winSound");
+const popup = document.getElementById("popup");
+
+// hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight - 50 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+}
+
+// confetti
+function createConfetti() {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    const colors = ["#ff4da6", "#ffd700", "#66ffcc", "#66a3ff", "#ff6666"];
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3000);
+}
+
+noBtn.addEventListener("click", () => {
+    popSound.currentTime = 0;
+    popSound.play();
+
+    yesSize += 8;
+    noSize -= 4;
+
+    yesBtn.style.fontSize = yesSize + "px";
+    yesBtn.style.padding = (yesSize/2) + "px " + (yesSize) + "px";
+
+    if (noSize > 0) {
+        noBtn.style.fontSize = noSize + "px";
+        noBtn.style.padding = (noSize/2) + "px " + (noSize) + "px";
+    }
+
+    if (noSize <= 6) {
+        noBtn.style.display = "none";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    winSound.play();
+
+    // show popup
+    popup.style.display = "flex";
+
+    // hearts
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+
+    // confetti
+    for (let i = 0; i < 50; i++) {
+        setTimeout(createConfetti, i * 50);
+    }
+});
+</script>
+
+</body>
+</html>
